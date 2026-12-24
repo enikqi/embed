@@ -1,95 +1,91 @@
-# MSEmbed Documentation
+# MSEmbed embed notes
 
-MSEmbed Play is an embeddable player for movies and TV episodes. Add it to a page with a public iframe URL and a numeric TMDB ID. No API key is required.
+Short notes for opening the MSEmbed player and putting it on a site.
 
-This repository contains documentation only. It does not contain the MSEmbed application source code.
+The player is at [msembed.xyz](https://msembed.xyz). This repository is only the notes. It does not contain the player source.
 
-## Live website
+## Before you embed
 
-- Website: <https://msembed.xyz>
-- Docs: <https://msembed.xyz/docs>
-- Movie example: <https://msembed.xyz/#movie=27205>
-- TV example: <https://msembed.xyz/#tv=66732&season=1&episode=1>
+You need a numeric TMDB ID.
 
-## What MSEmbed offers
+For a series you also need the season and the episode. If those are missing, the player opens season 1, episode 1.
 
-- Movies by TMDB movie ID.
-- TV episodes by TMDB TV ID, season, and episode.
-- A single player link that can be opened directly or placed in an iframe.
-- Automatic subtitle tracks when a matching track is available.
-- External WebVTT or SRT subtitles through `sub_url`.
-- Autoplay, or click-to-play with `autoplay=0`.
-- Playback controls for quality, audio, subtitles, volume, seek, and fullscreen.
-- Public catalog lists of movie, TV, and episode TMDB IDs.
+A normal embed does not need an account or an API key.
 
-## Quick start
+IMDb IDs such as `tt0137523` are not accepted. Use the TMDB number.
 
-Copy a player link, put it in the iframe `src`, and replace the TMDB ID.
+## Movie link
 
-### Movie
+Inception is TMDB `27205`:
+
+```text
+https://msembed.xyz/#movie=27205
+```
+
+Put that link in an iframe:
 
 ```html
 <iframe
   src="https://msembed.xyz/#movie=27205"
-  title="MSEmbed Play"
-  style="width: 100%; aspect-ratio: 16 / 9; border: 0;"
-  allow="autoplay; fullscreen; picture-in-picture 'none'"
+  title="MSEmbed player"
+  width="100%"
+  height="480"
+  style="border: 0; aspect-ratio: 16 / 9;"
+  allow="autoplay; fullscreen"
+  allowfullscreen
 ></iframe>
 ```
 
-### TV episode
+Replace `27205` with the movie you want.
+
+## Series link
+
+Stranger Things, season 1, episode 1:
+
+```text
+https://msembed.xyz/#tv=66732&season=1&episode=1
+```
 
 ```html
 <iframe
   src="https://msembed.xyz/#tv=66732&season=1&episode=1"
-  title="MSEmbed Play"
-  style="width: 100%; aspect-ratio: 16 / 9; border: 0;"
-  allow="autoplay; fullscreen; picture-in-picture 'none'"
+  title="MSEmbed player"
+  width="100%"
+  height="480"
+  style="border: 0; aspect-ratio: 16 / 9;"
+  allow="autoplay; fullscreen"
+  allowfullscreen
 ></iframe>
 ```
 
-## Public player links
+Use season `0` for specials when the show has them.
 
-Movie:
+## Try a title first
 
-```text
-https://msembed.xyz/#movie={tmdbId}
-```
+Open the test player on the site, enter the ID, and load it before you paste the iframe:
 
-TV episode:
+<https://msembed.xyz/#test-player>
 
-```text
-https://msembed.xyz/#tv={tmdbId}&season={season}&episode={episode}
-```
+The full public reference is also on the site:
 
-If season or episode is omitted, the player opens season 1, episode 1.
+<https://msembed.xyz/docs>
 
-The same title can also be opened with a query string:
+## Pages in this repo
 
-```text
-https://msembed.xyz/?tmdb=27205
-https://msembed.xyz/?tmdb=66732&type=tv&season=1&episode=1
-```
-
-After the player opens, the address is rewritten to the hash form.
-
-## Documentation
-
-| Page | Description |
+| Page | What it covers |
 | --- | --- |
-| [Getting started](docs/getting-started.md) | Basic setup and embed requirements. |
-| [Movie embed](docs/movie-embed.md) | How to embed a movie with a TMDB ID. |
-| [TV embed](docs/tv-embed.md) | How to embed a TV episode. |
-| [Parameters](docs/parameters.md) | Hash and query options, including autoplay. |
-| [Subtitles](docs/subtitles.md) | Built-in tracks and external subtitle files. |
-| [Catalog lists](docs/catalog.md) | Public JSON lists of TMDB IDs. |
-| [Troubleshooting](docs/troubleshooting.md) | Common embed and playback issues. |
-| [FAQ](docs/faq.md) | Frequently asked questions. |
-| [Contributing](CONTRIBUTING.md) | How to improve this documentation. |
-| [Security](SECURITY.md) | How to report a documentation or public embed concern. |
+| [Embed](docs/embed.md) | Movie and series links, and the iframe. |
+| [Options](docs/options.md) | Query links, autoplay, and ID rules. |
+| [Subtitles](docs/subtitles.md) | Built-in tracks and your own subtitle file. |
+| [Lists](docs/lists.md) | Public JSON lists of TMDB IDs. |
+| [Problems](docs/problems.md) | Blank iframe, bad ID, autoplay, missing subtitles. |
 
-## Notes
+## Other files
 
-Playback, audio, and subtitle availability vary by title and episode. Website owners are responsible for how they use public embeds and for following applicable laws and content policies.
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [License](LICENSE)
 
-MSEmbed uses TMDB data. This product uses the TMDB API but is not endorsed or certified by TMDB.
+Available quality, audio, and subtitle languages depend on the title.
+
+For entertainment purposes only.
